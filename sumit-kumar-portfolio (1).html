@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumit Kumar — Performance Marketing &amp; Growth Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-navy:#0F2340;
+  --ink-navy-deep:#0A1930;
+  --grid-line:#1F3C63;
+  --struct-line:#4A7FB5;
+  --paper:#F4F0E4;
+  --paper-ink:#12233D;
+  --amber:#F2A93B;
+  --mint:#6FCF97;
+  --white-ish:#EAEEF5;
+  --muted:#93A6C4;
+  --display:'Space Grotesk',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink-navy);
+  color:var(--white-ish);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:48px 48px;
+  background-position:-1px -1px;
+}
+@media(prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+::selection{background:var(--amber);color:var(--ink-navy-deep);}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--amber);
+  outline-offset:3px;
+}
+
+/* ---------- NAV ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,25,48,0.88);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--grid-line);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:18px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.nav-mark{
+  font-family:var(--mono);font-size:13px;letter-spacing:0.08em;color:var(--amber);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-mark::before{content:"◇";}
+.nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:12.5px;letter-spacing:0.04em;color:var(--muted);}
+.nav-links a{transition:color .2s;}
+.nav-links a:hover{color:var(--amber);}
+@media(max-width:720px){.nav-links{display:none;}}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  padding:170px 0 100px;
+  border-bottom:1px solid var(--grid-line);
+}
+.corner{
+  position:absolute;width:22px;height:22px;
+  border:1.5px solid var(--struct-line);opacity:0.7;
+}
+.corner.tl{top:110px;left:32px;border-right:none;border-bottom:none;}
+.corner.tr{top:110px;right:32px;border-left:none;border-bottom:none;}
+.corner.bl{bottom:20px;left:32px;border-right:none;border-top:none;}
+.corner.br{bottom:20px;right:32px;border-left:none;border-top:none;}
+
+.eyebrow{
+  font-family:var(--mono);font-size:12.5px;color:var(--mint);letter-spacing:0.12em;
+  display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.eyebrow .line{width:36px;height:1px;background:var(--mint);display:inline-block;}
+
+h1.name{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(48px,8vw,104px);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+  color:var(--white-ish);
+}
+.role-line{
+  margin-top:22px;
+  font-family:var(--mono);
+  font-size:clamp(14px,2vw,18px);
+  color:var(--amber);
+  letter-spacing:0.02em;
+}
+.role-line span{color:var(--muted);}
+
+.hero-desc{
+  max-width:620px;margin-top:28px;
+  font-size:17px;color:var(--muted);
+}
+.hero-desc strong{color:var(--white-ish);font-weight:600;}
+
+.dim-note{
+  margin-top:40px;font-family:var(--mono);font-size:11.5px;color:var(--struct-line);
+  display:flex;align-items:center;gap:8px;
+}
+.dim-note .arrow{width:60px;height:1px;background:var(--struct-line);position:relative;}
+.dim-note .arrow::before,.dim-note .arrow::after{content:"";position:absolute;top:-3px;width:6px;height:6px;border-top:1px solid var(--struct-line);border-right:1px solid var(--struct-line);}
+.dim-note .arrow::before{left:-2px;transform:rotate(-135deg);}
+.dim-note .arrow::after{right:-2px;transform:rotate(45deg);}
+
+.hero-actions{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:0.03em;
+  padding:13px 24px;border:1px solid var(--struct-line);
+  transition:all .2s;
+}
+.btn.primary{background:var(--amber);color:var(--ink-navy-deep);border-color:var(--amber);font-weight:600;}
+.btn.primary:hover{background:var(--white-ish);border-color:var(--white-ish);}
+.btn.ghost{color:var(--white-ish);}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber);}
+
+/* ---------- STAT STRIP ---------- */
+.stat-strip{
+  border-bottom:1px solid var(--grid-line);
+  background:rgba(255,255,255,0.015);
+}
+.stat-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);
+}
+.stat-cell{
+  padding:26px 18px;border-left:1px solid var(--grid-line);
+  text-align:left;
+}
+.stat-cell:first-child{border-left:none;}
+.stat-num{
+  font-family:var(--mono);font-weight:600;font-size:clamp(20px,2.6vw,28px);color:var(--mint);
+}
+.stat-label{
+  margin-top:6px;font-size:11px;color:var(--muted);letter-spacing:0.02em;line-height:1.4;
+}
+@media(max-width:900px){.stat-grid{grid-template-columns:repeat(3,1fr);}.stat-cell:nth-child(4){border-left:none;}}
+@media(max-width:520px){.stat-grid{grid-template-columns:repeat(2,1fr);}.stat-cell:nth-child(3),.stat-cell:nth-child(5){border-left:none;}}
+
+/* ---------- SECTION SHARED ---------- */
+section{padding:100px 0;position:relative;}
+.section-head{margin-bottom:56px;}
+.sec-eyebrow{
+  font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:0.12em;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-eyebrow::before{content:"§";color:var(--struct-line);}
+h2.sec-title{
+  font-family:var(--display);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-0.01em;
+}
+.sec-sub{margin-top:14px;color:var(--muted);max-width:560px;font-size:15.5px;}
+
+/* ---------- FLOW / SIGNATURE DIAGRAM ---------- */
+.flow-wrap{
+  border:1px solid var(--grid-line);
+  padding:56px 40px;
+  position:relative;
+  background:rgba(255,255,255,0.012);
+}
+.flow-track{
+  display:flex;align-items:flex-start;gap:0;
+  overflow-x:auto;padding-bottom:14px;
+}
+.flow-node{
+  flex:0 0 190px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  position:relative;
+}
+.node-box{
+  width:88px;height:88px;border:1.5px solid var(--struct-line);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--ink-navy-deep);
+  position:relative;
+  transition:border-color .25s, transform .25s;
+}
+.flow-node:hover .node-box{border-color:var(--amber);transform:translateY(-3px);}
+.node-box svg{width:38px;height:38px;stroke:var(--mint);}
+.node-idx{
+  position:absolute;top:-10px;left:-10px;
+  font-family:var(--mono);font-size:10px;color:var(--ink-navy-deep);
+  background:var(--amber);width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+}
+.node-label{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--white-ish);font-weight:500;}
+.node-desc{margin-top:6px;font-size:12px;color:var(--muted);max-width:170px;}
+.connector{
+  flex:0 0 40px;height:88px;display:flex;align-items:center;justify-content:center;position:relative;top:0;
+}
+.connector::before{
+  content:"";width:100%;height:1.5px;background:repeating-linear-gradient(90deg,var(--struct-line) 0 6px, transparent 6px 10px);
+}
+.valve-dot{
+  position:absolute;width:8px;height:8px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 8px var(--amber);
+}
+.flow-result{
+  margin-top:36px;padding-top:28px;border-top:1px dashed var(--grid-line);
+  font-family:var(--mono);font-size:13px;color:var(--mint);
+}
+.flow-result strong{color:var(--white-ish);}
+
+/* ---------- EXPERIENCE ---------- */
+.timeline{border-left:1px solid var(--struct-line);margin-left:6px;}
+.tl-item{position:relative;padding:0 0 56px 40px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute;left:-6.5px;top:4px;width:12px;height:12px;background:var(--ink-navy);
+  border:2px solid var(--amber);
+}
+.tl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:10px;}
+.tl-role{font-family:var(--display);font-size:22px;font-weight:600;color:var(--white-ish);}
+.tl-org{font-family:var(--mono);font-size:13px;color:var(--mint);margin-top:4px;}
+.tl-date{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;}
+.tl-list{margin-top:14px;list-style:none;}
+.tl-list li{
+  position:relative;padding-left:20px;margin-bottom:9px;font-size:14.5px;color:var(--muted);
+}
+.tl-list li::before{content:"→";position:absolute;left:0;color:var(--struct-line);font-family:var(--mono);}
+.tl-list li strong{color:var(--white-ish);font-weight:600;}
+
+/* ---------- SKILLS ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grid-line);border:1px solid var(--grid-line);}
+.skill-panel{background:var(--ink-navy);padding:30px 26px;}
+.skill-panel-title{
+  font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:0.06em;margin-bottom:18px;
+  padding-bottom:12px;border-bottom:1px solid var(--grid-line);
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag{
+  font-family:var(--mono);font-size:11.5px;color:var(--white-ish);
+  border:1px solid var(--struct-line);padding:6px 10px;
+  transition:all .2s;
+}
+.skill-tag:hover{border-color:var(--mint);color:var(--mint);}
+@media(max-width:820px){.skill-grid{grid-template-columns:1fr;}}
+
+/* ---------- PROJECTS ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.proj-card{
+  border:1px solid var(--grid-line);padding:26px 22px;position:relative;
+  transition:border-color .25s, transform .25s;
+  background:rgba(255,255,255,0.012);
+}
+.proj-card:hover{border-color:var(--amber);transform:translateY(-4px);}
+.proj-plate{
+  font-family:var(--mono);font-size:10.5px;color:var(--struct-line);letter-spacing:0.06em;margin-bottom:14px;
+}
+.proj-name{font-family:var(--display);font-size:19px;font-weight:600;color:var(--white-ish);margin-bottom:10px;}
+.proj-desc{font-size:13.5px;color:var(--muted);}
+@media(max-width:900px){.proj-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+
+/* ---------- ACHIEVEMENTS strip inside section (reuse) ---------- */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.ach-card{border:1px solid var(--grid-line);padding:28px 24px;background:rgba(255,255,255,0.012);}
+.ach-num{font-family:var(--mono);font-weight:600;font-size:34px;color:var(--amber);}
+.ach-label{margin-top:10px;font-size:13.5px;color:var(--muted);}
+@media(max-width:820px){.ach-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.ach-grid{grid-template-columns:1fr;}}
+
+/* ---------- TITLE BLOCK / FOOTER ---------- */
+footer{border-top:1px solid var(--grid-line);padding:70px 0 40px;}
+.title-block{
+  border:1px solid var(--struct-line);
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+}
+.tb-cell{padding:20px 22px;border-left:1px solid var(--grid-line);}
+.tb-cell:first-child{border-left:none;}
+.tb-label{font-family:var(--mono);font-size:10px;color:var(--struct-line);letter-spacing:0.08em;margin-bottom:8px;}
+.tb-value{font-family:var(--display);font-size:16px;color:var(--white-ish);font-weight:500;}
+.tb-value.mono{font-family:var(--mono);font-size:13px;}
+.tb-value a:hover{color:var(--amber);}
+@media(max-width:800px){.title-block{grid-template-columns:1fr 1fr;}.tb-cell{border-left:1px solid var(--grid-line);}.tb-cell:nth-child(odd){border-left:none;}}
+.footer-bottom{
+  margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-family:var(--mono);font-size:11px;color:var(--struct-line);
+}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">SUMIT KUMAR / DRG.NO. 001</div>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#flow">System</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="wrap">
+    <div class="eyebrow"><span class="line"></span>PORTFOLIO — SCALE 1:1 — MUMBAI, IN</div>
+    <h1 class="name">SUMIT<br>KUMAR</h1>
+    <div class="role-line">Performance Marketing <span>·</span> SEO &amp; AI Search <span>·</span> Marketing Automation</div>
+    <p class="hero-desc">I build the <strong>infrastructure behind growth</strong> — paid campaigns that hold a ROAS, search rankings that hold their position, and automations that quietly do the work a team used to do manually. 3+ years across product and service businesses, most recently designing an AI-powered quotation system that cut manual response effort by roughly <strong>80%</strong>.</p>
+    <div class="dim-note"><span class="arrow"></span>3+ YEARS IN OPERATION</div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">View selected work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-num">20x</div><div class="stat-label">ROAS on Google Ads</div></div>
+      <div class="stat-cell"><div class="stat-num">700+</div><div class="stat-label">organic visits/mo in month 1</div></div>
+      <div class="stat-cell"><div class="stat-num">500+</div><div class="stat-label">monthly GBP visits</div></div>
+      <div class="stat-cell"><div class="stat-num">45%</div><div class="stat-label">traffic increase, agency clients</div></div>
+      <div class="stat-cell"><div class="stat-num">7x</div><div class="stat-label">return on LinkedIn Ads</div></div>
+      <div class="stat-cell"><div class="stat-num">~80%</div><div class="stat-label">less manual effort via AI automation</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-eyebrow">01 — WHAT I DO</div>
+      <h2 class="sec-title">Growth work that survives contact with real operations</h2>
+      <p class="sec-sub">Most of my clients run product or industrial businesses, not marketing departments. So the work has to hold up on its own — websites that rank without babysitting, ad accounts that don't need daily fire-fighting, and quote workflows that run while I'm asleep.</p>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card reveal"><div class="ach-num">20x</div><div class="ach-label">ROAS through continuous bid optimisation and audience refinement on Google Ads</div></div>
+      <div class="ach-card reveal"><div class="ach-num">700+</div><div class="ach-label">organic visits/month within 1 month of a new website launch</div></div>
+      <div class="ach-card reveal"><div class="ach-num">500+</div><div class="ach-label">monthly Google Business Profile visits, 40% converting to direct calls</div></div>
+      <div class="ach-card reveal"><div class="ach-num">45%</div><div class="ach-label">traffic increase for agency clients via keyword strategy and site fixes</div></div>
+      <div class="ach-card reveal"><div class="ach-num">7x</div><div class="ach-label">return on a LinkedIn Ads campaign for an industrial B2B lead generation client</div></div>
+      <div class="ach-card reveal"><div class="ach-num">~80%</div><div class="ach-label">reduction in manual effort after building an AI quotation system with Make.com + Gemini</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-eyebrow">02 — THE SYSTEM</div>
+      <h2 class="sec-title">How a customer enquiry becomes a quotation, automatically</h2>
+      <p class="sec-sub">This is the AI email automation I designed for CBT Flow Solutions — an industrial valve distributor with a 1,000+ SKU catalogue. It's the piece of work I'm proudest of, so I'm showing the actual schematic.</p>
+    </div>
+
+    <div class="flow-wrap reveal">
+      <div class="flow-track">
+
+        <div class="flow-node">
+          <div class="node-box"><span class="node-idx">1</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 6l9 6 9-6M3 6v12h18V6"/></svg>
+          </div>
+          <div class="node-label">Enquiry received</div>
+          <div class="node-desc">Gmail inbox is watched for new customer product enquiries</div>
+        </div>
+
+        <div class="connector"><div class="valve-dot"></div></div>
+
+        <div class="flow-node">
+          <div class="node-box"><span class="node-idx">2</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+          </div>
+          <div class="node-label">AI extraction</div>
+          <div class="node-desc">Gemini reads the email and pulls out product, spec &amp; quantity</div>
+        </div>
+
+        <div class="connector"><div class="valve-dot"></div></div>
+
+        <div class="flow-node">
+          <div class="node-box"><span class="node-idx">3</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/></svg>
+          </div>
+          <div class="node-label">Catalogue match</div>
+          <div class="node-desc">Extracted items are matched against the Google Sheets catalogue</div>
+        </div>
+
+        <div class="connector"><div class="valve-dot"></div></div>
+
+        <div class="flow-node">
+          <div class="node-box"><span class="node-idx">4</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          </div>
+          <div class="node-label">Quote drafted</div>
+          <div class="node-desc">An HTML quotation is generated with the matched pricing</div>
+        </div>
+
+        <div class="connector"><div class="valve-dot"></div></div>
+
+        <div class="flow-node">
+          <div class="node-box"><span class="node-idx">5</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          </div>
+          <div class="node-label">Sent to customer</div>
+          <div class="node-desc">Draft goes out — no manual lookup, typing or formatting</div>
+        </div>
+
+      </div>
+      <div class="flow-result">RESULT — <strong>~80% less manual effort</strong> spent on quotation replies, running on Gemini 2.5 Flash-Lite for roughly ₹300/month at high email volume.</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-eyebrow">03 — EXPERIENCE</div>
+      <h2 class="sec-title">Where I've built this</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div>
+            <div class="tl-role">Digital Marketing &amp; Technology — Freelance Consultant</div>
+            <div class="tl-org">CBT Flow Solutions Pvt. Ltd. (C.B. Trading Corporation)</div>
+          </div>
+          <div class="tl-date">AUG 2025 — PRESENT</div>
+        </div>
+        <ul class="tl-list">
+          <li>Built the company website from the ground up — design, development and on-page SEO including <strong>schema markup, sitemap and Rank Math</strong></li>
+          <li>Improved local search visibility with a structured plan covering technical fixes, LocalBusiness schema and GBP optimisation</li>
+          <li>Designed an <strong>AI-powered email automation system</strong> (Make.com + Google Gemini) generating product quotations from customer enquiries</li>
+          <li>Managed Instagram and LinkedIn content — product infographics and short-form video for an industrial B2B brand</li>
+          <li>Developed a <strong>FlutterFlow mobile app</strong> connected to Firestore and Google Sheets for B2B enquiry and quotation tracking</li>
+          <li>Ran end-to-end digital strategy, GBP management and automation across a <strong>1,000+ SKU catalogue</strong></li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div>
+            <div class="tl-role">Digital Marketing Manager</div>
+            <div class="tl-org">C.P. Valves Industry</div>
+          </div>
+          <div class="tl-date">SEP 2024 — JUN 2025</div>
+        </div>
+        <ul class="tl-list">
+          <li>Designed and launched a lead-capture website — <strong>300+ organic visitors/month</strong> within 3 months</li>
+          <li>Managed Google Ads (Search &amp; Display), maintaining up to <strong>20x ROAS</strong></li>
+          <li>Optimised GBP to <strong>500+ monthly visits</strong>, 40% direct calls, 60% site visits or directions</li>
+          <li>Set up LinkedIn Ads for B2B lead generation — <strong>7x return</strong> on campaign budget</li>
+          <li>Ran WhatsApp and email retargeting sequences for existing and warm leads</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div>
+            <div class="tl-role">Digital Marketing Executive</div>
+            <div class="tl-org">Airly Ads</div>
+          </div>
+          <div class="tl-date">MAR 2023 — AUG 2024</div>
+        </div>
+        <ul class="tl-list">
+          <li>Planned performance campaigns across Google, Meta and LinkedIn for multiple clients</li>
+          <li>Increased organic traffic by <strong>45%</strong> through keyword research, technical SEO and page speed fixes</li>
+          <li>Built and maintained WordPress sites across industries, mobile-responsive and SEO-friendly</li>
+          <li>Set up GTM, conversion tracking and monthly Analytics reporting</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div>
+            <div class="tl-role">Digital Marketing Intern</div>
+            <div class="tl-org">Tech Chanakya</div>
+          </div>
+          <div class="tl-date">MAY 2021 — JAN 2023</div>
+        </div>
+        <ul class="tl-list">
+          <li>Conducted SEO audits and competitor analysis for client websites</li>
+          <li>Supported PPC campaign setup and performance tracking</li>
+          <li>Assisted on website design projects following SEO and usability best practice</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-eyebrow">04 — TOOLKIT</div>
+      <h2 class="sec-title">The stack, grouped by what it's for</h2>
+    </div>
+    <div class="skill-grid reveal">
+      <div class="skill-panel">
+        <div class="skill-panel-title">PERFORMANCE MARKETING</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Ads</span><span class="skill-tag">Meta Ads</span><span class="skill-tag">LinkedIn Ads</span><span class="skill-tag">Conversion Optimisation</span><span class="skill-tag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-title">SEO &amp; SEARCH</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Technical SEO</span><span class="skill-tag">On-page</span><span class="skill-tag">Local SEO</span><span class="skill-tag">Search Console</span><span class="skill-tag">Rank Math</span><span class="skill-tag">SEMrush</span>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-title">AUTOMATION &amp; AI</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Make.com</span><span class="skill-tag">Google Gemini API</span><span class="skill-tag">AI Email Workflows</span><span class="skill-tag">WhatsApp Sequences</span>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-title">DEVELOPMENT</div>
+        <div class="skill-tags">
+          <span class="skill-tag">WordPress</span><span class="skill-tag">WooCommerce</span><span class="skill-tag">Elementor</span><span class="skill-tag">HTML / CSS / JS / PHP</span><span class="skill-tag">FlutterFlow</span><span class="skill-tag">Firebase</span>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-title">ANALYTICS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GA4</span><span class="skill-tag">Google Tag Manager</span><span class="skill-tag">Google Business Profile</span>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-title">CONTENT &amp; DESIGN</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Short-form Video</span><span class="skill-tag">Product Infographics</span><span class="skill-tag">Canva</span><span class="skill-tag">CapCut</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-eyebrow">05 — SELECTED WORK</div>
+      <h2 class="sec-title">Live builds and campaigns</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-plate">PLATE 01 / INDUSTRIAL</div>
+        <div class="proj-name">cbtindia.com</div>
+        <div class="proj-desc">Full website build, SEO, AI email automation and a FlutterFlow B2B app for an industrial valve distributor.</div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-plate">PLATE 02 / INDUSTRIAL</div>
+        <div class="proj-name">cpvalves.com</div>
+        <div class="proj-desc">Website development and digital marketing — 300+ organic visitors/month and 20x ROAS on Google Ads.</div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-plate">PLATE 03 / IN PROGRESS</div>
+        <div class="proj-name">Reliable Metals India</div>
+        <div class="proj-desc">Website in development — product catalogue and SEO foundation currently being set up ( https://involume.rf.gd/index.html).</div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-plate">PLATE 04 / D2C</div>
+        <div class="proj-name">carrom.in (Surco)</div>
+        <div class="proj-desc">Digital marketing and web maintenance for a premium carrom board brand.</div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-plate">PLATE 05 / SERVICES</div>
+        <div class="proj-name">avatarstudios.in</div>
+        <div class="proj-desc">Website development and SEO for a photography studio.</div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-plate">PLATE 06 / MANUFACTURING</div>
+        <div class="proj-name">rdcustomawards.com</div>
+        <div class="proj-desc">Website and digital presence for a custom awards manufacturer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-eyebrow">06 — TITLE BLOCK</div>
+      <h2 class="sec-title">Let's build the next system</h2>
+      <p class="sec-sub">Open to freelance projects, consulting and full-time roles — performance marketing, SEO/AI search, or marketing automation.</p>
+    </div>
+
+    <div class="title-block reveal">
+      <div class="tb-cell">
+        <div class="tb-label">DRAWN BY</div>
+        <div class="tb-value">Sumit Kumar</div>
+        <div class="tb-value mono" style="margin-top:8px;color:var(--muted);">Mazgaon, Mumbai — 400010</div>
+      </div>
+      <div class="tb-cell">
+        <div class="tb-label">EMAIL</div>
+        <div class="tb-value mono"><a href="mailto:sumitkmat@gmail.com">sumitkmat@gmail.com</a></div>
+      </div>
+      <div class="tb-cell">
+        <div class="tb-label">PHONE</div>
+        <div class="tb-value mono"><a href="tel:+917258832745">+91 72588 32745</a></div>
+      </div>
+      <div class="tb-cell">
+        <div class="tb-label">EDUCATION</div>
+        <div class="tb-value mono" style="font-size:12px;">BMS, Burhani College — 2023<br>HubSpot &amp; Google Certified</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SUMIT KUMAR — ALL SYSTEMS OPERATIONAL</span>
+      <span>REV. 001 — DRAWN JUL 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
